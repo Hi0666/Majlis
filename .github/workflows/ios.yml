@@ -1,0 +1,26 @@
+name: Build iOS IPA
+on:
+  push:
+    paths: ["ios/Majalis/**", "ios/project.yml", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate project
+        run: brew install xcodegen && cd ios && xcodegen generate
+      - name: Build unsigned app
+        run: |
+          cd ios
+          xcodebuild -project Majalis.xcodeproj -scheme Majalis -configuration Release -sdk iphoneos \
+            -derivedDataPath dd CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          mkdir -p Payload dist && cp -R dd/Build/Products/Release-iphoneos/Majalis.app Payload/
+          zip -qr dist/Majalis-Ahl-al-Bayt.ipa Payload
+      - name: Commit IPA
+        run: |
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add -f ios/dist/Majalis-Ahl-al-Bayt.ipa
+          git commit -m "Build iOS IPA" && git push
