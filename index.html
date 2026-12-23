@@ -366,7 +366,7 @@ function MGH(d){const N=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getD
  eq=229.18*(.000075+.001868*C(g)-.032077*S(g)-.014615*C(2*g)-.040849*S(2*g)),de=.006918-.399912*C(g)+.070257*S(g)-.006758*C(2*g)+.000907*S(2*g)-.002697*C(3*g)+.00148*S(3*g),la=26.5654*R,
  ha=Math.acos(C(90.833*R)/(C(la)*C(de))-Math.tan(la)*Math.tan(de))/R;return Math.round(720-4*(50.0089-ha)-eq+180)}
 // start time (ms) of a card, 0 if unknown
-function LVf(r,sh){const g=tabDate(sh);if(!g||r.m>=9999)return 0;const b=r.p==='n'?addD(g,-1):g;return /\d/.test(r.t)?+b+r.m*6e4:/العشا/.test(r.t)?+b+(MGH(b)+58)*6e4:/الظهر/.test(r.t)?+b+(DHR(b)+50)*6e4:0}
+function LVf(r,sh){const g=tabDate(sh);if(!g||r.m>=9999)return 0;const b=r.p==='n'?addD(g,-1):g;return /\d/.test(r.t)?+b+r.m*6e4:/العشا/.test(r.t)?+b+(MGH(b)+58)*6e4:/الظهر/.test(r.t)?+b+(DHR(b)+42)*6e4:0}
 // order inside night/day: الآن, then قريباً, then upcoming, then past
 function RK(r,sh){const a=LVf(r,sh),t=Date.now();return !a?4:t>=a&&t<a+55*6e4?0:t>=a-10*6e4&&t<a?1:t<a?2:3}
 let RKL=[],RKS=null,RKsig='';
