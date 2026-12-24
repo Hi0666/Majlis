@@ -177,7 +177,7 @@ summary::-webkit-details-marker{display:none}
 .ck .dt{justify-self:start;display:inline-block;padding:1px 9px;border-radius:999px;background:var(--pill);color:var(--pillt);font-weight:700;font-size:12px;line-height:1.6;white-space:nowrap}
 .ck .on{font-size:14px;font-weight:600;line-height:1.35}
 .ck small{color:var(--mute);font-weight:500;font-size:12px}
-.ck.off{background:transparent;border:1.5px dashed var(--line);color:var(--mute)}.ck.off .dt{background:var(--line);color:var(--mute)}
+.ntc{margin:8px 0 4px}.ntc .ck{display:flex}.ck.off{background:transparent;border:1.5px dashed var(--line);color:var(--mute)}.ck.off .dt{background:var(--line);color:var(--mute)}
 @media(max-width:600px){header{padding:14px 12px 4px}.ctrl{padding:10px 12px 4px}main{padding:0 12px 32px}
 .th{width:40px;height:40px}.cat{font-size:14px;gap:6px;padding:6px 4px;min-height:46px}.cats:has(.cat:nth-child(4)) .cat{flex-direction:column;font-size:12px;gap:2px;min-height:54px}.cat.ctl{padding:6px 10px}.cat .lg{display:none}.cat .sm{display:inline}.cat svg{width:17px;height:17px}
 .fld label{font-size:14px}.sel select{min-height:48px;font-size:15px}input[type=search]{min-height:48px}
@@ -452,7 +452,9 @@ $('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)re
 $('mon').addEventListener('change',e=>{const f=e.target.value,c=S[st.s].cat;let i=S.findIndex((s,i)=>s.cat===c&&s.file===f&&has(i));if(i<0)i=S.findIndex((s,i)=>s.cat===c&&s.file===f&&vis(i));if(i>=0)setOcc(i)});
 $('occ').addEventListener('click',e=>{const b=e.target.closest('.oc');if(b)setOcc(+b.dataset.i)});
 // control view: owner/editors choose which tabs visitors see; saved to the shared db doc config/visible
-const OPN=new Set();let HD=new Set(),dirty=false;const okD=i=>!HD.has(key(S[i]));
+const OPN=new Set();let HD=new Set(),dirty=false;
+// notes button on/off, saved with config/visible (field notes; missing = shown)
+let NOTES=true,NOTESD=true;const applyNotes=()=>{const b=document.getElementById('nbFab');if(b)b.hidden=!NOTES};const okD=i=>!HD.has(key(S[i]));
 function renderCtl(){const CH='<svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
  const tally=f=>{const I=S.map((s,i)=>i).filter(i=>f(S[i]));return `${I.filter(okD).length} / ${I.length} ظاهر`};
  let h=`<div id="cst"${dirty||dirtyM?' class="dirty"':''}><div class="cb"><button type="button" class="chip" data-all="1">إظهار الكل</button><button type="button" class="chip" data-all="">إخفاء الكل</button><button type="button" class="chip sv" id="sv"${(dirty||dirtyM)&&db&&!pend?'':' disabled'}>${pend?'جارٍ الحفظ…':'حفظ'}</button></div><span>${esc(!db?'لا يمكن الحفظ هنا.':dirty||dirtyM?'تغييرات غير محفوظة — اضغط «حفظ» لتظهر للزوار':stx||'عدّل ما يظهر ثم اضغط «حفظ».')}</span></div>`;
@@ -467,13 +469,15 @@ function renderCtl(){const CH='<svg class="chev" viewBox="0 0 24 24" width="20" 
  $('ctlbox').innerHTML=h;$('cst').insertAdjacentHTML('afterend',msCard());
  // control sections shown as tabs: one open section at a time
  const TI={__ms:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M11 14l1.5-1v5"/>',__info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'};
+ $('cst').insertAdjacentHTML('afterend',`<div class="ntc"><label class="ck${NOTESD?'':' off'}"><input type="checkbox" id="ntog"${NOTESD?' checked':''}>زر «ملاحظات واقتراحات»<small>${NOTESD?'ظاهر للزوار':'مخفي'}</small></label></div>`);
  const T=[[CATS[2],CATS[2]],[CATS[3],CATS[3]],['__ms','بداية الأشهر'],[CATS[0],CATS[0]],[CATS[1],CATS[1]]];if(!T.some(t=>t[0]===st.ct))st.ct=T[0][0];
  $('cst').insertAdjacentHTML('afterend',`<div class="ctabs" role="tablist" aria-label="أقسام التحكم">${T.map(([k,l])=>`<button type="button" role="tab" class="ctab" data-ct="${esc(k)}" aria-selected="${st.ct===k}">${ico(TI[k]||CI[k])}${esc(l)}</button>`).join('')}</div>`);
  for(const d of $('ctlbox').querySelectorAll('.cg')){const on=d.dataset.o===st.ct;d.classList.toggle('on',on);if(on)d.open=true}
  {const bx=$('ctlbox').querySelector('.ctabs'),so=bx.querySelector('[aria-selected=true]'),A=so.getBoundingClientRect(),C=bx.getBoundingClientRect();bx.scrollLeft+=Math.min(0,A.left-C.left-8)+Math.max(0,A.right-C.right+8)}paintEx()}
+$('ctlbox').addEventListener('change',e=>{if(e.target.id!=='ntog')return;NOTESD=e.target.checked;dirty=true;stx='';renderCtl()});
 $('ctlbox').addEventListener('toggle',e=>{const o=e.target.dataset&&e.target.dataset.o;if(o!=null){e.target.open?OPN.add(o):OPN.delete(o);paintEx()}},true);
 function save(){if(!db||!(dirty||dirtyM)||pend)return;pend++;renderCtl();const k=[...HD],J=[];
- if(dirty)J.push(db.doc('config/visible').set({hidden:k}).then(()=>{H=new Set(k);dirty=false}));
+ if(dirty)J.push(db.doc('config/visible').set({hidden:k,notes:NOTESD}).then(()=>{H=new Set(k);NOTES=NOTESD;applyNotes();dirty=false}));
  if(dirtyM)J.push(db.doc('config/months').set({starts:MS,days:DD}).then(()=>{dirtyM=false}));
  Promise.all(J).then(()=>{stx='تم الحفظ ✓ — يظهر للزوار الآن'},()=>{stx='تعذّر الحفظ، حاول مرة أخرى'}).finally(()=>{pend--;render()})}
 const edit=()=>{dirty=true;stx='';renderCtl()};
@@ -642,12 +646,12 @@ function load(){$('list').innerHTML='<p class="empty">جارٍ التحميل…
  S=j.S.map(([cat,file,tab,occ,id])=>({cat,file,tab:TB(tab),occ,id}));
  D=j.R.map(r=>({s:r[0],p:r[1],t:r[2],m:r[3],z:r[4],a:r[5],pl:r[6],sp:r[7],w:!!r[8],c:r[9],ad:r[10],y:(r[11]||'').startsWith('https://')?r[11]:'',ev:r[12]||''}));
  // hidden tabs baked in at publish, for visitors who cannot read the db
- H=new Set(j.hid||[]);HD=new Set(H);MS=Object.assign({},j.ms||{});DD=Object.assign({},j.dd||{});
+ H=new Set(j.hid||[]);HD=new Set(H);NOTES=NOTESD=j.notes!==false;applyNotes();MS=Object.assign({},j.ms||{});DD=Object.assign({},j.dd||{});
  pick();setOcc(st.s);tick();
  if(window.claude&&claude.use)Promise.all([claude.use('db'),claude.use('user')]).then(async([d,u])=>{db=d;
   try{admin=!!(u&&(await u.isOwner()))}catch(e){}
   if(db)db.doc('config/months').onSnapshot(sn=>{if(sn.exists&&!dirtyM&&!pend){MS=Object.assign({},sn.data().starts||{});DD=Object.assign({},sn.data().days||{});if(!st.ctl)render()}},()=>{});
-  if(db)db.doc('config/visible').onSnapshot(sn=>{if(pend)return;H=new Set(sn.exists&&sn.data().hidden||[]);if(!dirty)HD=new Set(H);if(!st.ctl&&!vis(st.s)){pick();setOcc(st.s)}else render()},()=>{});
+  if(db)db.doc('config/visible').onSnapshot(sn=>{if(pend)return;H=new Set(sn.exists&&sn.data().hidden||[]);NOTES=!(sn.exists&&sn.data().notes===false);if(!dirty){HD=new Set(H);NOTESD=NOTES}applyNotes();if(!st.ctl&&!vis(st.s)){pick();setOcc(st.s)}else render()},()=>{});
   if(db)db.doc('config/data').get().then(sn=>{if(sn.exists&&sn.data().json&&!liveDone)applyData(JSON.parse(sn.data().json))}).catch(()=>{});
   if(admin)liveRefresh();
   render()}).catch(()=>{});
@@ -658,7 +662,7 @@ load();
 <!-- notes-button: start -->
 <style>
 .nb-fab{position:fixed;left:calc(16px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:54px;height:54px;border-radius:50%;border:0;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 140ms cubic-bezier(.23,1,.32,1)}
-.nb-fab:active{transform:scale(.95)}.nb-fab svg{width:24px;height:24px}
+.nb-fab:active{transform:scale(.95)}.nb-fab[hidden]{display:none}.nb-fab svg{width:24px;height:24px}
 .nb-ov{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.35);display:none}
 .nb-ov.on{display:block}
 .nb-sh{position:fixed;left:0;right:0;bottom:0;z-index:71;background:var(--card);color:var(--ink);border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.18);transform:translateY(105%);transition:transform 240ms cubic-bezier(.32,.72,0,1);max-width:560px;margin:0 auto;font-family:inherit}
@@ -689,7 +693,7 @@ load();
 <script>
 (()=>{const EXEC='https://script.google.com/macros/s/AKfycbwNtKkRw7Rz7Ie13bhE-VPvfWo1YV1iPSEmHWcJpfwjKUnJKjvtCdYQK6co_V0HxIrS/exec',PAGE='مجالس أهل البيت';
 const $=i=>document.getElementById(i),fab=$('nbFab'),ov=$('nbOv'),sh=$('nbSh'),ta=$('nbN'),send=$('nbSend'),ok=$('nbOk'),inClaude=!!window.claude;
-if(inClaude)$('nbHint').hidden=false;
+if(inClaude)$('nbHint').hidden=false;if(typeof applyNotes==='function')applyNotes();
 const sync=()=>{const v=ta.value.trim();send.setAttribute('aria-disabled',v?'false':'true');send.href=v?EXEC+'?note='+encodeURIComponent(v)+'&page='+encodeURIComponent(PAGE):'#'};
 const open=()=>{ok.classList.remove('on');ov.classList.add('on');sh.classList.add('on');setTimeout(()=>ta.focus(),250)};
 const close=()=>{ov.classList.remove('on');sh.classList.remove('on');fab.focus()};
