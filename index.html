@@ -248,7 +248,7 @@ summary{padding:12px 16px 12px 12px}.place{font-size:17px;white-space:normal;dis
 const CATS=['العشرة الحسينية','شهر رمضان المبارك','مناسبات الشهر','مجالس الذكر'];
 const SHORT={'العشرة الحسينية':'الحسينية','شهر رمضان المبارك':'رمضان','مناسبات الشهر':'المناسبات','مجالس الذكر':'مجالس الذكر'};
 // one favourite = one card: its sheet, tab, time and place (place alone matched every majlis of that place)
-const fk=r=>{const h=S[r.s]||{};return [h.file,h.tab,r.t,norm(r.pl||'').trim()].join('|')};
+const fk=r=>{const h=S[r.s]||{};return [h.file,h.tab,r.t,norm(r.pr||r.pl||'').trim()].join('|')};
 // favourites live in this browser only (signed-out visitors can't use the database)
 let FAV=new Set();try{FAV=new Set(JSON.parse(localStorage.getItem('mjFav2')||'[]'))}catch(e){}
 const NF=()=>{const n=D.filter(r=>ACT(r)&&vis(r.s)&&FAV.has(fk(r))).length;return n?`<b class="fvn">${n}</b>`:''};
@@ -626,9 +626,11 @@ if(t==='Form'||t==='General Data')continue;
  return{S:S2,R:R2}}
 // older saved copies may still carry «ليلة الجمعة»: the page adds «ليلة» itself
 const TB=t=>String(t).trim().replace(/^ليلة\s+/,'');
+// honorifics shortened for display: (ع) (عج) (ص)
+const AB=t=>String(t||'').replace(/\s*\(?\s*صل[ىي]\s+الله\s+عليه\s+و\s*[آا]ل[هه](\s+و\s*سلم)?\s*\)?/g,' (ص)').replace(/\s*\(?\s*عجل\s+الله(\s+تعالى)?\s+فرجه(\s+الشريف)?\s*\)?/g,' (عج)').replace(/\s*\(?\s*(عليه|عليها|عليهم|عليهما)\s+السلام\s*\)?/g,' (ع)').trim();
 function applyData(j){const cur=S[st.s]?key(S[st.s]):'';
- S=j.S.map(([cat,file,tab,occ,id])=>({cat,file,tab:TB(tab),occ,id}));
- D=j.R.map(r=>({s:r[0],p:r[1],t:r[2],m:r[3],z:r[4],a:r[5],pl:r[6],sp:r[7],w:!!r[8],c:r[9],ad:r[10],y:(r[11]||'').startsWith('https://')?r[11]:'',ev:r[12]||''}));
+ S=j.S.map(([cat,file,tab,occ,id])=>({cat,file,tab:TB(tab),occ:AB(occ),id}));
+ D=j.R.map(r=>({s:r[0],p:r[1],t:r[2],m:r[3],z:r[4],a:r[5],pl:AB(r[6]),pr:r[6],sp:AB(r[7]),w:!!r[8],c:r[9],ad:AB(r[10]),y:(r[11]||'').startsWith('https://')?r[11]:'',ev:AB(r[12])}));
  const i=S.findIndex(s=>key(s)===cur);if(i>=0&&vis(i))st.s=i;else pick();if(st.ctl)render();else{buildRul();render()}}
 function payloadOf(res){let p=res&&res.payload!==undefined?res.payload:res;
  if(Array.isArray(p)){const t=p.find(b=>b&&b.type==='text');p=t?t.text:p}
@@ -646,8 +648,8 @@ async function liveRefresh(){let m;try{m=await claude.use('mcp')}catch(e){}if(!m
   if(db)db.doc('config/data').set({json:JSON.stringify({S:j.S,R:j.R}),at:j.at}).catch(()=>LIVE('تم التحديث لك، وتعذّر حفظه للزوار'))}
  catch(e){const c=e&&e.code;LIVE(c==='server_not_connected'||c==='needs_reauth'?'اربط Google Sheets من إعدادات Claude ← الموصلات لتحديث البيانات تلقائياً':c==='not_in_manifest'||c==='approval_required'?'لم يُسمح للصفحة بقراءة قوقل شيت — تعرض آخر نسخة':'تعذّر التحديث من قوقل شيت — تعرض آخر نسخة')}}
 function load(){$('list').innerHTML='<p class="empty">جارٍ التحميل…</p>';fetch('data.json').then(r=>r.json()).then(j=>{
- S=j.S.map(([cat,file,tab,occ,id])=>({cat,file,tab:TB(tab),occ,id}));
- D=j.R.map(r=>({s:r[0],p:r[1],t:r[2],m:r[3],z:r[4],a:r[5],pl:r[6],sp:r[7],w:!!r[8],c:r[9],ad:r[10],y:(r[11]||'').startsWith('https://')?r[11]:'',ev:r[12]||''}));
+ S=j.S.map(([cat,file,tab,occ,id])=>({cat,file,tab:TB(tab),occ:AB(occ),id}));
+ D=j.R.map(r=>({s:r[0],p:r[1],t:r[2],m:r[3],z:r[4],a:r[5],pl:AB(r[6]),pr:r[6],sp:AB(r[7]),w:!!r[8],c:r[9],ad:AB(r[10]),y:(r[11]||'').startsWith('https://')?r[11]:'',ev:AB(r[12])}));
  // hidden tabs baked in at publish, for visitors who cannot read the db
  H=new Set(j.hid||[]);HD=new Set(H);NOTES=NOTESD=j.notes!==false;applyNotes();MS=Object.assign({},j.ms||{});DD=Object.assign({},j.dd||{});
  pick();setOcc(st.s);tick();
