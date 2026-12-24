@@ -655,5 +655,52 @@ function load(){$('list').innerHTML='<p class="empty">جارٍ التحميل…
 load();
 }
 </script>
+<!-- notes-button: start -->
+<style>
+.nb-fab{position:fixed;left:calc(16px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:54px;height:54px;border-radius:50%;border:0;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 140ms cubic-bezier(.23,1,.32,1)}
+.nb-fab:active{transform:scale(.95)}.nb-fab svg{width:24px;height:24px}
+.nb-ov{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.35);display:none}
+.nb-ov.on{display:block}
+.nb-sh{position:fixed;left:0;right:0;bottom:0;z-index:71;background:var(--card);color:var(--ink);border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.18);transform:translateY(105%);transition:transform 240ms cubic-bezier(.32,.72,0,1);max-width:560px;margin:0 auto;font-family:inherit}
+.nb-sh.on{transform:none}
+.nb-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.nb-hd b{font-size:17px}
+.nb-x{width:44px;height:44px;border:0;background:transparent;color:var(--mute);font-size:22px;cursor:pointer;border-radius:50%}
+.nb-sh label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.nb-sh textarea{width:100%;box-sizing:border-box;font-size:16px;font-family:inherit;line-height:1.5;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:none}
+.nb-sh textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.nb-hint{font-size:12px;color:var(--mute);margin:6px 0 0}
+.nb-send{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;border-radius:12px;background:var(--acc);color:#fff;font-size:16px;font-weight:700;text-decoration:none}
+.nb-send[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.nb-ok{display:none;text-align:center;color:var(--acc);font-weight:700;font-size:16px;margin-top:10px}
+.nb-ok.on{display:block}
+@media (prefers-reduced-motion:reduce){.nb-sh{transition:none}}
+</style>
+<button type="button" class="nb-fab" id="nbFab" aria-label="ملاحظات واقتراحات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg></button>
+<div class="nb-ov" id="nbOv"></div>
+<div class="nb-sh" id="nbSh" role="dialog" aria-modal="true" aria-labelledby="nbT" dir="rtl">
+<div class="nb-hd"><b id="nbT">ملاحظات واقتراحات</b><button type="button" class="nb-x" id="nbX" aria-label="إغلاق">✕</button></div>
+<label for="nbN">اكتب ملاحظتك أو اقتراحك</label>
+<textarea id="nbN" rows="3" maxlength="2000"></textarea>
+<p class="nb-hint" id="nbHint" hidden>ℹ️ عند الإرسال ستظهر رسالة لفتح الرابط، افتح الرابط لإرسال ملاحظتك.</p>
+<a class="nb-send" id="nbSend" href="#" target="_blank" rel="noopener" aria-disabled="true">إرسال</a>
+<p class="nb-ok" id="nbOk" aria-live="polite"></p>
+</div>
+<script>
+(()=>{const EXEC='https://script.google.com/macros/s/AKfycbwNtKkRw7Rz7Ie13bhE-VPvfWo1YV1iPSEmHWcJpfwjKUnJKjvtCdYQK6co_V0HxIrS/exec',PAGE='مجالس أهل البيت';
+const $=i=>document.getElementById(i),fab=$('nbFab'),ov=$('nbOv'),sh=$('nbSh'),ta=$('nbN'),send=$('nbSend'),ok=$('nbOk'),inClaude=!!window.claude;
+if(inClaude)$('nbHint').hidden=false;
+const sync=()=>{const v=ta.value.trim();send.setAttribute('aria-disabled',v?'false':'true');send.href=v?EXEC+'?note='+encodeURIComponent(v)+'&page='+encodeURIComponent(PAGE):'#'};
+const open=()=>{ok.classList.remove('on');ov.classList.add('on');sh.classList.add('on');setTimeout(()=>ta.focus(),250)};
+const close=()=>{ov.classList.remove('on');sh.classList.remove('on');fab.focus()};
+const done=()=>{ta.value='';sync();ok.textContent='وصلت ملاحظتك ✓ شكراً لك';ok.classList.add('on')};
+fab.onclick=open;ov.onclick=close;$('nbX').onclick=close;ta.oninput=()=>{ok.classList.remove('on');sync()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sh.classList.contains('on'))close()});
+send.addEventListener('click',e=>{const v=ta.value.trim();if(!v){e.preventDefault();return}
+ if(inClaude){setTimeout(done,300);return} // Claude blocks silent cross-site sends: let the link open the confirmation page
+ e.preventDefault();fetch(EXEC,{method:'POST',mode:'no-cors',body:new URLSearchParams({note:v,page:PAGE})}).then(done,done)});
+})();
+</script>
+<!-- notes-button: end -->
 </body>
 </html>
