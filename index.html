@@ -583,10 +583,14 @@ const tick=()=>{const d=new Date(),h=d.getHours(),x=hToday();
  $('now').textContent=new Intl.DateTimeFormat('ar-SA',{weekday:'long'}).format(d)+' '+x.d+' '+MONN[x.m-1]+' · '+GDM.format(d)+' · '+(h%12||12)+':'+String(d.getMinutes()).padStart(2,'0')+(h<12?' ص':' م')}
 tick();setInterval(tick,15000);
 // «الآن» badge: shown from a majlis's start time for 50 minutes
+// card arrow sits level with a visible الآن/قريباً/انتهى badge, else on the speaker line
+function alignChev(){const its=[...document.querySelectorAll('#list details.item')],cs=its.map(e=>e.querySelector('.sp>.chev'));cs.forEach(c=>c&&(c.style.translate=''));const d=its.map((e,i)=>{const b=e.querySelector('.side>.live:not([hidden])'),c=cs[i];if(!b||!c)return 0;const B=b.getBoundingClientRect(),C=c.getBoundingClientRect();return (B.top+B.bottom-C.top-C.bottom)/2});cs.forEach((c,i)=>{if(c&&d[i])c.style.translate='0 '+d[i].toFixed(1)+'px'})}
+addEventListener('resize',()=>alignChev());
 function paintLive(){if(RKS&&!st.ctl&&!st.fv&&RKL.map(r=>RK(r,RKS)).join('')+dayFirst()!==RKsig&&!document.querySelector('#list details.item[open]')){render();return}const t=Date.now();let n=0;document.querySelectorAll('.live[data-st]').forEach(e=>{const a=+e.dataset.st;e.hidden=!(t>=a&&t<a+55*6e4);if(!e.hidden&&e.closest('#list'))n++});document.querySelectorAll('.sop[data-sp]').forEach(e=>{const p=(t-e.dataset.sp+10*6e4)/(10*6e4);e.hidden=!(p>=0&&p<1);if(!e.hidden)e.firstChild.style.width=Math.max(4,p*100)+'%'}); // countdown to start
  document.querySelectorAll('.live[data-st]').forEach(e=>{if(!e.hidden)e.style.setProperty('--lp',Math.max(4,(t-e.dataset.st)/(55*6e4)*100).toFixed(1)+'%')}); // badge fills over the 55 min of «الآن»
  document.querySelectorAll('.done[data-dn]').forEach(e=>{e.hidden=t<+e.dataset.dn+55*6e4;e.closest('.item')?.classList.toggle('ended',t>=+e.dataset.dn+55*6e4)}); // right after «الآن» ends
  document.querySelectorAll('.soon[data-sn]').forEach(e=>{const a=+e.dataset.sn;e.hidden=!(t>=a-10*6e4&&t<a)}); // 10 min before start
+ alignChev();
  // occasion buttons: how many of that occasion's majalis are live now
  document.querySelectorAll('.ocl').forEach(e=>{const i=+e.dataset.oi,k=D.filter(r=>r.s===i&&(a=>a&&t>=a&&t<a+55*6e4)(LVf(r,S[i]))).length;e.hidden=!k;e.querySelector('em').textContent=k});
  document.querySelectorAll('.lvc').forEach(e=>{e.hidden=!n;e.querySelector('b').textContent=n;e.setAttribute('aria-label',n+' مجالس الآن')})
