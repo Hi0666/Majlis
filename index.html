@@ -396,7 +396,7 @@ function cardH(r,sh){const none=r.m===NT,word=!none&&!/^\d/.test(r.t);
   </div>${r.ad?`<p class="ad2">${esc(r.ad)}</p>`:''}</div></details></div>`}
 // التقويم: every dated occasion (العشرة، رمضان، المناسبات) grouped by Hijri month, with its Gregorian date from the month starts in التحكم
 function renderCal(){
- $('h1').hidden=false;$('h1').textContent='التقويم';$('sub').hidden=false;$('sub').textContent='مناسبات كل شهر هجري وتاريخها بالميلادي';document.querySelector('.ctrl').hidden=true;$('count').innerHTML='';
+ $('h1').hidden=false;$('h1').textContent='التقويم';$('sub').hidden=true;document.querySelector('.ctrl').hidden=true;$('count').innerHTML='';
  const t=today(),seen=new Set(),G=new Map();
  const H0=hToday();S.forEach((s,i)=>{if(s.cat===CATS[3])return;const m=tabMonth(s),dn=+(norm(s.tab).match(/\d+/)||[])[0];if(!m||!dn)return;const y=MY[m]||H0.y+(m<H0.m?1:0),g=addD(mStart(y,m),dn-1),nm=(s.occ||s.tab).trim().replace(/\(\s*(عليه|عليها|عليهم|عليهما)\s+السلام\s*\)/g,'$1 السلام'),k=+g+'|'+norm(nm);if(seen.has(k))return;seen.add(k);
   const gk=y*100+m;if(!G.has(gk))G.set(gk,{y,m,a:[]});G.get(gk).a.push({i,g,d:(norm(s.tab).match(/\d+/)||[])[0],nm})});
