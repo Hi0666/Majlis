@@ -191,7 +191,7 @@ summary{padding:12px 16px 12px 12px}.place{font-size:17px;white-space:normal;dis
 .item summary>.r1:empty{display:none}
 .item summary>.place,.item summary>.ev,.item summary>.dn,.item summary>.sp,.item summary>.ntx{grid-column:2}
 .item summary>.place{margin:0;white-space:normal;font-size:16px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}.item[open] summary>.place{display:block;-webkit-line-clamp:unset;overflow:visible}.side .nr{display:grid;gap:6px;justify-items:start;justify-self:stretch}.side .nr .yt{justify-self:center}.side .nr .yt{min-width:0;min-height:0;display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--mute);text-decoration:none}.side .nr .yt svg{width:22px;height:22px}.side .wp svg{width:18px;height:18px}
-.item .sp>.chev{margin-inline-start:auto;align-self:center}.item summary>.ph{order:1;padding-inline-end:26px;font-size:12px}.item summary>.ntx{order:2}.item .sp:not(.ph) .spn{font-weight:600;color:var(--spc)}.item .sp:not(.ph)>svg:not(.chev){color:var(--spc)}#ex,#rf{display:none!important}.oc b .ocn{display:inline;margin-inline-start:4px;font-size:11px;font-weight:500;opacity:.9;color:inherit}.item summary>p.place{font-size:15px}.item summary>p.sp:not(.ph){font-size:13px}:root,[data-mode=light]{--spc:#8a6236}[data-mode=dark]{--spc:#d9b98a}.item summary{grid-template-rows:auto 1fr}.item summary:is(:has(>.ev),:has(>.ntx)){grid-template-rows:auto auto 1fr}.item summary>.side{grid-row:1/span 2}.item summary:is(:has(>.ev),:has(>.ntx))>.side{grid-row:1/span 3}.item summary:has(>.ph){grid-template-rows:auto auto 1fr}.item summary:has(>.ph)>.side{grid-row:1/span 3}.item summary:has(>.ph):is(:has(>.ev),:has(>.ntx)){grid-template-rows:auto auto auto 1fr}.item summary:has(>.ph):is(:has(>.ev),:has(>.ntx))>.side{grid-row:1/span 4}
+.item .sp>.chev{margin-inline-start:auto;align-self:center}.item summary>.ph{order:1;padding-inline-end:26px;font-size:12px}.item summary>.ntx{order:2}.item .sp:not(.ph) .spn{font-weight:600;color:var(--spc)}.item .sp:not(.ph)>svg:not(.chev){color:var(--spc)}#ex,#rf{display:none!important}.ntc{display:grid;gap:8px}.cvm{margin:14px 0 6px}.cvm h3{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 2px 8px;font-size:17px;color:var(--plc)}.cvm h3 small{font-size:12px;font-weight:500;color:var(--mute)}.cvm.cur h3::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--gn);align-self:center}.cvr{display:flex;align-items:center;gap:12px;width:100%;margin:6px 0;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;font:inherit;color:inherit;text-align:start}button.cvr{cursor:pointer}button.cvr:active{transform:scale(.98)}.cvr b{flex:none;display:grid;place-items:center;width:48px;min-height:48px;border-radius:12px;background:var(--c6);color:var(--plc);font-size:19px;line-height:1.05}.cvr b i{font-style:normal;font-size:10px;font-weight:600}.cvr span{flex:1;min-width:0;display:grid;gap:2px;font-size:15px;font-weight:700;color:var(--ink)}.cvr span small{font-size:12px;font-weight:500;color:var(--mute)}.cvr em{flex:none;font-style:normal;font-size:12px;font-weight:600;color:var(--plc);background:var(--c6);border-radius:999px;padding:2px 8px}.cvr.past{opacity:.55}.cvr.today{border-color:var(--gn);box-shadow:0 0 0 1px var(--gn)}.cvr.today b{background:var(--tpb);color:var(--tpt)}.oc b .ocn{display:inline;margin-inline-start:4px;font-size:11px;font-weight:500;opacity:.9;color:inherit}.item summary>p.place{font-size:15px}.item summary>p.sp:not(.ph){font-size:13px}:root,[data-mode=light]{--spc:#8a6236}[data-mode=dark]{--spc:#d9b98a}.item summary{grid-template-rows:auto 1fr}.item summary:is(:has(>.ev),:has(>.ntx)){grid-template-rows:auto auto 1fr}.item summary>.side{grid-row:1/span 2}.item summary:is(:has(>.ev),:has(>.ntx))>.side{grid-row:1/span 3}.item summary:has(>.ph){grid-template-rows:auto auto 1fr}.item summary:has(>.ph)>.side{grid-row:1/span 3}.item summary:has(>.ph):is(:has(>.ev),:has(>.ntx)){grid-template-rows:auto auto auto 1fr}.item summary:has(>.ph):is(:has(>.ev),:has(>.ntx))>.side{grid-row:1/span 4}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.ml{display:inline-flex;align-items:center;gap:4px;color:var(--gt);min-height:28px}
 .ocs{gap:8px;padding:8px;border:1px solid var(--line);border-radius:18px;background:var(--card2)}
 .oc,.oc:first-child{flex:0 0 auto;min-width:118px;max-width:none;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 4px 6px;gap:2px;overflow:hidden}
@@ -348,7 +348,7 @@ function pick(){
  if(i>=0){st.s=i;return}
  i=todayTab();if(i<0)try{const s=JSON.parse(localStorage.getItem('mj2')||'{}');if(S[s.s]&&s.t===S[s.s].tab&&has(s.s))i=s.s;if(s.w)st.w=true}catch(e){}
  if(i<0)i=S.findIndex((s,i)=>has(i));if(i<0)i=S.findIndex((s,i)=>vis(i));st.s=i}
-function setOcc(i){const ch=i!==st.s||st.fv;st.ctl=false;st.fv=false;st.s=i;st.p='a';st.a=[];buildRul();render();
+function setOcc(i){const ch=i!==st.s||st.fv||st.cv;st.ctl=false;st.fv=false;st.cv=false;st.s=i;st.p='a';st.a=[];buildRul();render();
  // 3. switching occasion: quick fade so the swap reads as new content, not a glitch (opacity only, fine under reduced motion)
  if(ch&&$('list').animate)$('list').animate([{opacity:0},{opacity:1}],{duration:150,easing:'cubic-bezier(0.23,1,0.32,1)'})}
 const CI={'العشرة الحسينية':'<path d="M6 21V4"/><path d="M6 4h11l-2 4 2 4H6"/>','شهر رمضان المبارك':'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>','مناسبات الشهر':'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>','مجالس الذكر':'<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>'};
@@ -391,6 +391,18 @@ function cardH(r,sh){const none=r.m===NT,word=!none&&!/^\d/.test(r.t);
   <span class="tag${r.w?'':' no'}">${r.w?YES:NO}${r.w?'مكان للنساء':'لا يوجد مكان للنساء'}</span>
   ${DK?'':NA}
   </div>${r.ad?`<p class="ad2">${esc(r.ad)}</p>`:''}</div></details></div>`}
+// التقويم: every dated occasion (العشرة، رمضان، المناسبات) grouped by Hijri month, with its Gregorian date from the month starts in التحكم
+function renderCal(){
+ $('h1').hidden=false;$('h1').textContent='التقويم';$('sub').hidden=false;$('sub').textContent='مناسبات كل شهر هجري وتاريخها بالميلادي';document.querySelector('.ctrl').hidden=true;$('count').innerHTML='';
+ const t=today(),seen=new Set(),G=new Map();
+ S.forEach((s,i)=>{if(s.cat===CATS[3])return;const g=tabDate(s);if(!g)return;const m=tabMonth(s),y=yearFor(m),nm=(s.occ||s.tab).trim(),k=+g+'|'+norm(nm);if(seen.has(k))return;seen.add(k);
+  const gk=y*100+m;if(!G.has(gk))G.set(gk,{y,m,a:[]});G.get(gk).a.push({i,g,d:(norm(s.tab).match(/\d+/)||[])[0],nm})});
+ const M=[...G.values()].sort((a,b)=>a.y-b.y||a.m-b.m);
+ $('list').innerHTML=M.length?M.map(o=>{o.a.sort((x,y)=>x.g-y.g);const st0=mStart(o.y,o.m),cur=t>=st0&&t<addD(st0,30);
+  return `<section class="cvm${cur?' cur':''}"><h3>${esc(MONN[o.m-1])} ${o.y}هـ<small>يبدأ ${esc(GS.format(st0))}</small></h3>${o.a.map(x=>{const ps=x.g<t,td=+x.g===+t,go=has(x.i);
+   return `<${go?'button type="button"':'div'} class="cvr${ps?' past':''}${td?' today':''}"${go?` data-ci="${x.i}"`:''}><b>${esc(x.d||'')}<i>${esc(MONN[o.m-1])}</i></b><span>${esc(x.nm)}<small>${esc(GS.format(x.g))}${td?' · اليوم':''}</small></span>${go?`<em>${cnt(x.i)} مجلس</em>`:''}</${go?'button':'div'}>`}).join('')}</section>`}).join(''):'<p class="empty">لا توجد مناسبات بتاريخ.</p>';
+ requestAnimationFrame(()=>{const c=$('list').querySelector('.cvr.today')||$('list').querySelector('.cvr:not(.past)');if(c&&!st.cvs){st.cvs=1;c.scrollIntoView({block:'center'})}})}
+$('list').addEventListener('click',e=>{const b=e.target.closest('.cvr[data-ci]');if(!b||!st.cv)return;setOcc(+b.dataset.ci);scrollTo({top:0})});
 function renderFav(){
  // المفضلة: favourite majalis (by place name) across every visible occasion, grouped by occasion in calendar order
  $('h1').hidden=true;document.querySelector('.ctrl').hidden=true;$('count').innerHTML='';
@@ -404,10 +416,11 @@ function render(){
  $('h1').hidden=!st.ctl&&sh.cat===CATS[3];
  $('h1').textContent=st.ctl?'التحكم بالعرض':sh.occ||sh.tab||'جدول المجالس';
  {const g=tabDate(sh);$('sub').hidden=!st.ctl;$('sub').textContent=st.ctl?'اختر المناسبات التي تظهر للزوار':[sh.cat,sh.file!==sh.tab?sh.file:'',sh.tab].filter(Boolean).join(' — ')+(g?' · '+GF.format(g):'')}
- $('cats').innerHTML=CATS.filter(c=>S.some((s,i)=>s.cat===c&&vis(i))).map(c=>`<button type="button" class="cat" data-c="${esc(c)}" aria-pressed="${!st.ctl&&!st.fv&&sh.cat===c}">${ico(CI[c])}<span class="lg">${esc(c)}</span><span class="sm">${esc(SHORT[c]||c)}</span><span class="cbd"><span class="live cln" hidden><i></i><b></b></span><span class="live soon csn" hidden><i></i><b></b></span></span></button>`).join('')+(FAV.size||st.fv?`<button type="button" class="cat fvt" data-fv="1" aria-pressed="${!!st.fv}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><span class="lg">المفضلة ${NF()}</span><span class="sm">المفضلة ${NF()}</span></button>`:'')+(admin?`<button type="button" class="cat ctl" data-ctl="1" aria-pressed="${!!st.ctl}" aria-label="التحكم" title="التحكم">${ico(GEAR)}</button>`:'');
+ $('cats').innerHTML=CATS.filter(c=>S.some((s,i)=>s.cat===c&&vis(i))).map(c=>`<button type="button" class="cat" data-c="${esc(c)}" aria-pressed="${!st.ctl&&!st.fv&&!st.cv&&sh.cat===c}">${ico(CI[c])}<span class="lg">${esc(c)}</span><span class="sm">${esc(SHORT[c]||c)}</span><span class="cbd"><span class="live cln" hidden><i></i><b></b></span><span class="live soon csn" hidden><i></i><b></b></span></span></button>`).join('')+(CAL||st.cv?`<button type="button" class="cat cvt" data-cv="1" aria-pressed="${!!st.cv}">${ico(CI[CATS[2]])}<span class="lg">التقويم</span><span class="sm">التقويم</span></button>`:'')+(FAV.size||st.fv?`<button type="button" class="cat fvt" data-fv="1" aria-pressed="${!!st.fv}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><span class="lg">المفضلة ${NF()}</span><span class="sm">المفضلة ${NF()}</span></button>`:'')+(admin?`<button type="button" class="cat ctl" data-ctl="1" aria-pressed="${!!st.ctl}" aria-label="التحكم" title="التحكم">${ico(GEAR)}</button>`:'');
  $('ctlbox').hidden=!st.ctl;document.querySelector('.ctrl').hidden=$('list').hidden=$('count').hidden=!!st.ctl;
  if(st.ctl){renderCtl();return}
  if(st.fv){renderFav();return}
+ if(st.cv){renderCal();return}
  const FL=[...new Set(S.filter((s,i)=>s.cat===sh.cat&&vis(i)).map(s=>s.file))],multi=FL.length>1;
  $('fm').hidden=!multi;
  $('mon').innerHTML=FL.map(f=>{const n=D.filter(r=>ACT(r)&&S[r.s].file===f&&S[r.s].cat===sh.cat&&vis(r.s)).length;return `<option value="${esc(f)}"${f===sh.file?' selected':''}>${esc(f)} · ${n?n+' مجلس':'لا توجد بيانات'}</option>`}).join('');
@@ -443,7 +456,7 @@ const YES='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="c
 const NO='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:4px;color:#c0392b"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>';
 const HJ='<svg viewBox="0 0 24 24" width="15" height="15" role="img" aria-label="يوجد مكان للنساء" style="display:block;color:inherit"><title>يوجد مكان للنساء</title><path fill="currentColor" d="M12 2.5a6.2 6.2 0 0 0-6.2 6.2v3.2c0 2.3-1.2 4.4-3.1 6V21h18.6v-3.1c-1.9-1.6-3.1-3.7-3.1-6V8.7A6.2 6.2 0 0 0 12 2.5z"/><ellipse cx="12" cy="9.6" rx="3.1" ry="3.7" style="fill:var(--wb)"/></svg>';
 const PIN='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
-$('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;if(b.dataset.fv){st.fv=true;st.ctl=false;render();scrollTo({top:0});return}if(b.dataset.ctl){st.fv=false;st.ctl=true;HD=new Set(H);dirty=false;stx='';render();return}const c=b.dataset.c;let i=-1;
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;if(b.dataset.fv){st.fv=true;st.ctl=false;st.cv=false;render();scrollTo({top:0});return}if(b.dataset.cv){st.cv=true;st.fv=false;st.ctl=false;render();scrollTo({top:0});return}if(b.dataset.ctl){st.fv=false;st.cv=false;st.ctl=true;HD=new Set(H);dirty=false;stx='';render();return}const c=b.dataset.c;let i=-1;
  const sn=!!e.target.closest('.csn');if(sn||e.target.closest('.cln')){const t=Date.now(),r=D.find(r=>S[r.s].cat===c&&vis(r.s)&&(a=>a&&(sn?t>=a-10*6e4&&t<a:t>=a&&t<a+55*6e4))(LVf(r,S[r.s])));if(r){setOcc(r.s);requestAnimationFrame(()=>{lvI=0;goLive(sn?'.live.soon[data-sn]':undefined)});return}}
  // weekly dhikr opens on today's day (tomorrow's after 2pm, whose eve majalis are tonight)
  if(c===CATS[3]){const t=new Date().getHours()>=14?addD(today(),1):today();let bd=1e15;S.forEach((s,j)=>{if(s.cat!==c||!has(j))return;const g=tabDate(s);if(g&&g>=t&&g-t<bd){bd=g-t;i=j}})}
@@ -453,7 +466,7 @@ $('occ').addEventListener('click',e=>{const b=e.target.closest('.oc');if(b)setOc
 // control view: owner/editors choose which tabs visitors see; saved to the shared db doc config/visible
 const OPN=new Set();let HD=new Set(),dirty=false;
 // notes button on/off, saved with config/visible (field notes; missing = shown)
-let NOTES=true,NOTESD=true;const applyNotes=()=>{const b=document.getElementById('nbFab');if(b)b.hidden=!NOTES};const okD=i=>!HD.has(key(S[i]));
+let NOTES=true,NOTESD=true,CAL=true,CALD=true;const applyNotes=()=>{const b=document.getElementById('nbFab');if(b)b.hidden=!NOTES};const okD=i=>!HD.has(key(S[i]));
 function renderCtl(){const CH='<svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
  const tally=f=>{const I=S.map((s,i)=>i).filter(i=>f(S[i]));return `${I.filter(okD).length} / ${I.length} ظاهر`};
  let h=`<div id="cst"${dirty||dirtyM?' class="dirty"':''}><div class="cb"><button type="button" class="chip" data-all="1">إظهار الكل</button><button type="button" class="chip" data-all="">إخفاء الكل</button><button type="button" class="chip sv" id="sv"${(dirty||dirtyM)&&db&&!pend?'':' disabled'}>${pend?'جارٍ الحفظ…':'حفظ'}</button></div><span>${esc(!db?'لا يمكن الحفظ هنا.':dirty||dirtyM?'تغييرات غير محفوظة — اضغط «حفظ» لتظهر للزوار':stx||'عدّل ما يظهر ثم اضغط «حفظ».')}</span></div>`;
@@ -468,15 +481,15 @@ function renderCtl(){const CH='<svg class="chev" viewBox="0 0 24 24" width="20" 
  $('ctlbox').innerHTML=h;$('cst').insertAdjacentHTML('afterend',msCard());
  // control sections shown as tabs: one open section at a time
  const TI={__ms:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M11 14l1.5-1v5"/>',__info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'};
- $('cst').insertAdjacentHTML('afterend',`<div class="ntc"><label class="ck${NOTESD?'':' off'}"><input type="checkbox" id="ntog"${NOTESD?' checked':''}>زر «ملاحظات واقتراحات»<small>${NOTESD?'ظاهر للزوار':'مخفي'}</small></label></div>`);
+ $('cst').insertAdjacentHTML('afterend',`<div class="ntc"><label class="ck${NOTESD?'':' off'}"><input type="checkbox" id="ntog"${NOTESD?' checked':''}>زر «ملاحظات واقتراحات»<small>${NOTESD?'ظاهر للزوار':'مخفي'}</small></label><label class="ck${CALD?'':' off'}"><input type="checkbox" id="ctog"${CALD?' checked':''}>تبويب «التقويم»<small>${CALD?'ظاهر للزوار':'مخفي'}</small></label></div>`);
  const T=[[CATS[2],CATS[2]],[CATS[3],CATS[3]],['__ms','بداية الأشهر'],[CATS[0],CATS[0]],[CATS[1],CATS[1]]];if(!T.some(t=>t[0]===st.ct))st.ct=T[0][0];
  $('cst').insertAdjacentHTML('afterend',`<div class="ctabs" role="tablist" aria-label="أقسام التحكم">${T.map(([k,l])=>`<button type="button" role="tab" class="ctab" data-ct="${esc(k)}" aria-selected="${st.ct===k}">${ico(TI[k]||CI[k])}${esc(l)}</button>`).join('')}</div>`);
  for(const d of $('ctlbox').querySelectorAll('.cg')){const on=d.dataset.o===st.ct;d.classList.toggle('on',on);if(on)d.open=true}
  {const bx=$('ctlbox').querySelector('.ctabs'),so=bx.querySelector('[aria-selected=true]'),A=so.getBoundingClientRect(),C=bx.getBoundingClientRect();bx.scrollLeft+=Math.min(0,A.left-C.left-8)+Math.max(0,A.right-C.right+8)}paintEx()}
-$('ctlbox').addEventListener('change',e=>{if(e.target.id!=='ntog')return;NOTESD=e.target.checked;dirty=true;stx='';renderCtl()});
+$('ctlbox').addEventListener('change',e=>{if(e.target.id==='ctog'){CALD=e.target.checked;dirty=true;stx='';renderCtl();return}if(e.target.id!=='ntog')return;NOTESD=e.target.checked;dirty=true;stx='';renderCtl()});
 $('ctlbox').addEventListener('toggle',e=>{const o=e.target.dataset&&e.target.dataset.o;if(o!=null){e.target.open?OPN.add(o):OPN.delete(o);paintEx()}},true);
 function save(){if(!db||!(dirty||dirtyM)||pend)return;pend++;renderCtl();const k=[...HD],J=[];
- if(dirty)J.push(db.doc('config/visible').set({hidden:k,notes:NOTESD}).then(()=>{H=new Set(k);NOTES=NOTESD;applyNotes();dirty=false}));
+ if(dirty)J.push(db.doc('config/visible').set({hidden:k,notes:NOTESD,cal:CALD}).then(()=>{H=new Set(k);NOTES=NOTESD;CAL=CALD;applyNotes();dirty=false}));
  if(dirtyM)J.push(db.doc('config/months').set({starts:MS,days:DD}).then(()=>{dirtyM=false}));
  Promise.all(J).then(()=>{stx='تم الحفظ ✓ — يظهر للزوار الآن'},()=>{stx='تعذّر الحفظ، حاول مرة أخرى'}).finally(()=>{pend--;render()})}
 const edit=()=>{dirty=true;stx='';renderCtl()};
@@ -652,12 +665,12 @@ function load(){$('list').innerHTML='<p class="empty">جارٍ التحميل…
  S=j.S.map(([cat,file,tab,occ,id])=>({cat,file,tab:TB(tab),occ:IM(occ),id}));
  D=j.R.map(r=>({s:r[0],p:r[1],t:r[2],m:r[3],z:r[4],a:r[5],pl:AB(r[6]),pr:r[6],sp:AB(r[7]),w:!!r[8],c:r[9],ad:AB(r[10]),y:(r[11]||'').startsWith('https://')?r[11]:'',ev:IM(r[12])}));
  // hidden tabs baked in at publish, for visitors who cannot read the db
- H=new Set(j.hid||[]);HD=new Set(H);NOTES=NOTESD=j.notes!==false;applyNotes();MS=Object.assign({},j.ms||{});DD=Object.assign({},j.dd||{});
+ H=new Set(j.hid||[]);HD=new Set(H);NOTES=NOTESD=j.notes!==false;CAL=CALD=j.cal!==false;applyNotes();MS=Object.assign({},j.ms||{});DD=Object.assign({},j.dd||{});
  pick();setOcc(st.s);tick();
  if(window.claude&&claude.use)Promise.all([claude.use('db'),claude.use('user')]).then(async([d,u])=>{db=d;
   try{admin=!!(u&&(await u.isOwner()))}catch(e){}
   if(db)db.doc('config/months').onSnapshot(sn=>{if(sn.exists&&!dirtyM&&!pend){MS=Object.assign({},sn.data().starts||{});DD=Object.assign({},sn.data().days||{});if(!st.ctl)render()}},()=>{});
-  if(db)db.doc('config/visible').onSnapshot(sn=>{if(pend)return;H=new Set(sn.exists&&sn.data().hidden||[]);NOTES=!(sn.exists&&sn.data().notes===false);if(!dirty){HD=new Set(H);NOTESD=NOTES}applyNotes();if(!st.ctl&&!vis(st.s)){pick();setOcc(st.s)}else render()},()=>{});
+  if(db)db.doc('config/visible').onSnapshot(sn=>{if(pend)return;H=new Set(sn.exists&&sn.data().hidden||[]);NOTES=!(sn.exists&&sn.data().notes===false);CAL=!(sn.exists&&sn.data().cal===false);if(!dirty){HD=new Set(H);NOTESD=NOTES;CALD=CAL}if(!CAL&&st.cv&&!admin)st.cv=false;applyNotes();if(!st.ctl&&!vis(st.s)){pick();setOcc(st.s)}else render()},()=>{});
   if(db)db.doc('config/data').get().then(sn=>{if(sn.exists&&sn.data().json&&!liveDone)applyData(JSON.parse(sn.data().json))}).catch(()=>{});
   if(admin)liveRefresh();
   render()}).catch(()=>{});
