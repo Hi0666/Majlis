@@ -81,7 +81,7 @@ h1{font:700 clamp(26px,5vw,40px)/1.2 Amiri,serif;margin:0;text-wrap:balance}
 .msb input,.mrow input{min-width:140px;width:auto;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:15px;color-scheme:inherit}
 .msb .chip,.mrow .chip{min-height:40px}.mss{font-size:12px;color:var(--gt)}
 .mrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:2px 8px;padding:8px 0;border-top:1px solid var(--line)}.mrow:first-of-type{border-top:0}.mrow b{display:grid;font-size:14px}.mrow b em{font-weight:500}.mrow input{border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:15px;padding:0 10px}.mrow em{font-style:normal;font-size:12px;color:var(--mute)}.mrow em.ed{color:var(--gold)}.gsl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.gsa{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;line-height:1.3}@media (hover:hover) and (pointer:fine){.gsa:hover{border-color:var(--acc)}.mapi:hover{background:var(--card2)}}.gsa svg{flex:none}.gsa small{display:block;font-weight:500;font-size:11px;color:var(--mute)}.ddw{grid-column:1/-1;font-style:normal;font-size:11px;color:var(--gt)}.ddw.bad{color:var(--gold)}
-.dsel{grid-column:1/-1;display:flex;gap:4px;margin-top:4px}.dsel select{flex:1;min-width:0;min-height:36px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:13px;padding:0 4px}.mrow.hdr{background:var(--card2);margin:0 -14px;padding:10px 14px;border-radius:12px;border:0}.hsel{display:flex;gap:6px}.hsel select{min-height:40px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:15px;padding:0 8px}.sv1{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}.msb .chip:disabled{opacity:.45;cursor:default}
+.dsel{grid-column:1/-1;display:flex;gap:4px;margin-top:4px}.ddh{grid-column:1/-1;font-style:normal;font-size:13px;font-weight:600;color:var(--ink)}.dsel input{flex:1;min-width:0;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;padding:0 6px;color-scheme:inherit}.mrow.hdr{background:var(--card2);margin:0 -14px;padding:10px 14px;border-radius:12px;border:0}.hsel{display:flex;gap:6px}.hsel select{min-height:40px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:15px;padding:0 8px}.sv1{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}.msb .chip:disabled{opacity:.45;cursor:default}
 .row2{display:flex;gap:8px;margin-top:10px}
 .row2 .sel{flex:0 1 40%}
 input[type=search]{flex:1 1 auto;width:0;min-height:52px;border:1px solid var(--line);border-radius:14px;padding:0 42px 0 14px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23889' stroke-width='2.2'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4 4'/%3E%3C/svg%3E") no-repeat right 14px center/18px;color:var(--ink);font-size:16px}
@@ -292,13 +292,15 @@ function tabMonth(s){if(!s)return 0;const t=norm(s.tab);const i=MON.findIndex(k=
 function yearFor(m){if(MY[m])return MY[m];const h=hp(today());const df=m-h.m;return h.y+(df<=-3?1:df>=9?-1:0)}
 // owner's chosen Hijri year per month (التحكم ← بداية الأشهر), saved with config/months as years
 let MY={};const yAuto=m=>{const v=MY[m];delete MY[m];const y=yearFor(m);if(v)MY[m]=v;return y};
-// weekly dhikr days get a Hijri date picked by the owner (DD[key] = 'day-month')
+// weekly dhikr days get a Gregorian date picked by the owner (DD[key] = 'yyyy-mm-dd' of the day after the night); its Hijri date follows the month starts
 let DD={};
-const ddOf=s=>{const v=DD[key(s)];return v?v.split('-').map(Number):null};
+const ddOf=s=>{const v=DD[key(s)];return v?fromIso(v):null};
+// values saved before 29-12-2026 are Hijri 'day-month'
+const ddFix=()=>{for(const k in DD){const p=DD[k].split('-').map(Number);if(p.length===2)DD[k]=iso(addD(mStart(yearFor(p[1]),p[1]),p[0]-1))}};
 // a weekly day without a picked date shows its next occurrence (today included)
 const WDF=new Intl.DateTimeFormat('ar',{weekday:'long'});
 const nextWd=n=>{for(let k=0;k<7;k++){const d=addD(today(),k);if(norm(WDF.format(d))===norm(n))return d}return null};
-function tabDate(s){if(s&&s.cat===CATS[3]){const v=ddOf(s);return v?addD(mStart(yearFor(v[1]),v[1]),v[0]-1):nextWd(s.tab)}const m=tabMonth(s),n=(norm(s.tab).match(/\d+/)||[])[0];if(!m||!n||s.cat===CATS[3])return null;return addD(mStart(yearFor(m),m),+n-1)}
+function tabDate(s){if(s&&s.cat===CATS[3])return ddOf(s)||nextWd(s.tab);const m=tabMonth(s),n=(norm(s.tab).match(/\d+/)||[])[0];if(!m||!n||s.cat===CATS[3])return null;return addD(mStart(yearFor(m),m),+n-1)}
 function todayTab(){try{
  const d=new Date(),t=today(),tg=d.getHours()>=14?[addD(t,1),t]:[t];
  for(const x of tg){const i=S.findIndex((s,i)=>{if(!has(i))return false;const g=tabDate(s);return g&&+g===+x});if(i>=0)return i}
@@ -322,14 +324,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-mr]');if(!
 // today's Hijri date, taking the owner's month-start overrides into account
 const hToday=()=>hOf(today());
 // Hijri date of a day, honouring the owner's month starts
-function hOf(t){const h=hp(t);let y=h.y,m=h.m;for(let k=0;k<3;k++){const d=Math.round((t-mStart(y,m))/864e5)+1;if(d<1){m--;if(!m){m=12;y--}}else if(d>30){m++;if(m>12){m=1;y++}}else return {y,m,d}}return h}
+function hOf(t){const h=hp(t);let y=h.y,m=h.m;for(let k=0;k<3;k++){const d=Math.round((t-mStart(y,m))/864e5)+1;if(d<1){m--;if(!m){m=12;y--}}else if(t>=mStart(m<12?y:y+1,m%12+1)){m++;if(m>12){m=1;y++}}else return {y,m,d}}return h}
 function hdRow(){const ht=hToday();return `<div class="mrow hdr"><b>اليوم بالهجري<em>${esc(GF.format(today()))}</em></b><span class="hsel"><select id="hdD" aria-label="اليوم">${[...Array(30)].map((_,i)=>`<option${i+1===ht.d?' selected':''}>${i+1}</option>`).join('')}</select><select id="hdM" aria-label="الشهر">${MONN.map((n,i)=>`<option value="${i+1}"${i+1===ht.m?' selected':''}>${esc(n)}</option>`).join('')}</select></span><button type="button" class="chip sv1" id="hdA">تطبيق</button></div>`}
-function ddSel(s){const v=ddOf(s)||[0,hToday().m],k=esc(key(s)),g=tabDate(s),w=g?new Intl.DateTimeFormat('ar',{weekday:'long'}).format(g):'';
- return (g?`<em class="ddw${norm(w)===norm(s.tab)?'':' bad'}">${norm(w)===norm(s.tab)?'':'⚠ '}${esc(GF.format(addD(g,-1)))}</em>`:'')+`<span class="dsel"><select data-dd="${k}" data-pt="d" aria-label="اليوم الهجري"><option value="">التاريخ</option>${[...Array(30)].map((_,i)=>`<option${i+1===v[0]?' selected':''}>${i+1}</option>`).join('')}</select><select data-dd="${k}" data-pt="m" aria-label="الشهر الهجري">${MONN.map((n,i)=>`<option value="${i+1}"${i+1===v[1]?' selected':''}>${esc(n)}</option>`).join('')}</select></span>${g?`<span class="wks"><button type="button" class="chip wk" data-wk="${k}" data-n="7" aria-label="أسبوع للأمام">+</button><span>أسبوع</span><button type="button" class="chip wk" data-wk="${k}" data-n="-7" aria-label="أسبوع للخلف">−</button></span>`:''}`}
-// ± one week: move the night's Gregorian date by 7 days and store the matching Hijri day-month
-document.addEventListener('click',e=>{const b=e.target.closest('[data-wk]');if(!b)return;e.preventDefault();const s=S.find(x=>key(x)===b.dataset.wk),g=s&&tabDate(s);if(!g)return;const h=hOf(addD(g,+b.dataset.n));DD[b.dataset.wk]=h.d+'-'+h.m;saveMs()});
-document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.dd;if(!k)return;const p=e.target.closest('.dsel'),d=p.querySelector('[data-pt=d]').value,m=p.querySelector('[data-pt=m]').value;
- if(d)DD[k]=d+'-'+m;else delete DD[k];saveMs()});
+function ddSel(s){const k=esc(key(s)),g=tabDate(s);if(!g)return '';const ok=norm(WDF.format(g))===norm(s.tab),h=hOf(g);
+ return `<em class="ddw${ok?'':' bad'}">${esc(GS.format(addD(g,-1)))}${ok?'':` ⚠ ليست ليلة ${esc(s.tab)}`}</em><span class="dsel"><input type="date" data-dd="${k}" value="${iso(addD(g,-1))}" aria-label="التاريخ الميلادي لليلة ${esc(s.tab)}"></span><em class="ddh">${h.d} ${esc(MONN[h.m-1])} ${h.y}هـ</em><span class="wks"><button type="button" class="chip wk" data-wk="${k}" data-n="7" aria-label="أسبوع للأمام">+</button><span>أسبوع</span><button type="button" class="chip wk" data-wk="${k}" data-n="-7" aria-label="أسبوع للخلف">−</button></span>`}
+// ± one week: move the night's Gregorian date by 7 days
+document.addEventListener('click',e=>{const b=e.target.closest('[data-wk]');if(!b)return;e.preventDefault();const s=S.find(x=>key(x)===b.dataset.wk),g=s&&tabDate(s);if(!g)return;DD[b.dataset.wk]=iso(addD(g,+b.dataset.n));saveMs()});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.dd;if(!k)return;if(e.target.value)DD[k]=iso(addD(fromIso(e.target.value),1));else delete DD[k];saveMs()});
 // links to the source Google Sheets, one per file
 const GSI='<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="#1e8e3e"/><path d="M15 2v5h5" fill="#8ed1a5"/><rect x="8.5" y="10.5" width="9" height="8" rx=".8" fill="#fff"/><path d="M8.5 13.2h9M8.5 15.8h9M11.5 10.5v8" stroke="#1e8e3e" stroke-width="1.1"/></svg>';
 function infoCard(){const mo=f=>{const i=MON.findIndex(k=>norm(f).includes(k));return i<0?99:i};const F=[...new Map(S.map(s=>[s.id,s])).values()].sort((a,b)=>mo(a.file)-mo(b.file));
@@ -675,11 +676,11 @@ function load(){$('list').innerHTML='<p class="empty">جارٍ التحميل…
  S=j.S.map(([cat,file,tab,occ,id])=>({cat,file,tab:TB(tab),occ:IM(occ),id}));
  D=j.R.map(r=>({s:r[0],p:r[1],t:r[2],m:r[3],z:r[4],a:r[5],pl:AB(r[6]),pr:r[6],sp:AB(r[7]),w:!!r[8],c:r[9],ad:AB(r[10]),y:(r[11]||'').startsWith('https://')?r[11]:'',ev:IM(r[12])}));
  // hidden tabs baked in at publish, for visitors who cannot read the db
- H=new Set(j.hid||[]);HD=new Set(H);NOTES=NOTESD=j.notes!==false;CAL=CALD=j.cal!==false;applyNotes();MS=Object.assign({},j.ms||{});DD=Object.assign({},j.dd||{});MY=Object.assign({},j.my||{});
+ H=new Set(j.hid||[]);HD=new Set(H);NOTES=NOTESD=j.notes!==false;CAL=CALD=j.cal!==false;applyNotes();MS=Object.assign({},j.ms||{});DD=Object.assign({},j.dd||{});MY=Object.assign({},j.my||{});ddFix();
  pick();setOcc(st.s);tick();
  if(window.claude&&claude.use)Promise.all([claude.use('db'),claude.use('user')]).then(async([d,u])=>{db=d;
   try{admin=!!(u&&(await u.isOwner()))}catch(e){}
-  if(db)db.doc('config/months').onSnapshot(sn=>{if(sn.exists&&!dirtyM&&!pend){MS=Object.assign({},sn.data().starts||{});DD=Object.assign({},sn.data().days||{});MY=Object.assign({},sn.data().years||{});if(!st.ctl)render()}},()=>{});
+  if(db)db.doc('config/months').onSnapshot(sn=>{if(sn.exists&&!dirtyM&&!pend){MS=Object.assign({},sn.data().starts||{});DD=Object.assign({},sn.data().days||{});MY=Object.assign({},sn.data().years||{});ddFix();if(!st.ctl)render()}},()=>{});
   if(db)db.doc('config/visible').onSnapshot(sn=>{if(pend)return;H=new Set(sn.exists&&sn.data().hidden||[]);NOTES=!(sn.exists&&sn.data().notes===false);CAL=!(sn.exists&&sn.data().cal===false);if(!dirty){HD=new Set(H);NOTESD=NOTES;CALD=CAL}if(!CAL&&st.cv&&!admin)st.cv=false;applyNotes();if(!st.ctl&&!vis(st.s)){pick();setOcc(st.s)}else render()},()=>{});
   if(db)db.doc('config/data').get().then(sn=>{if(sn.exists&&sn.data().json&&!liveDone)applyData(JSON.parse(sn.data().json))}).catch(()=>{});
   if(admin)liveRefresh();
